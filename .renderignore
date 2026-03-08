@@ -1,0 +1,28 @@
+# Development files
+*.log
+*.md
+.env
+.env.local
+.env.development
+.DS_Store
+
+# Test files
+backend/scripts/test-*.js
+backend/docs/
+backend/TEST_RESULTS.md
+backend/KEYMORPH_TEST_SUMMARY.md
+
+# Node modules (will be installed during build)
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore

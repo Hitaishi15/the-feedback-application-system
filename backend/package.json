@@ -1,0 +1,55 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "Backend API for Student Feedback System",
+  "main": "server.js",
+  "scripts": {
+    "start": "cross-env NODE_NO_WARNINGS=1 NODE_OPTIONS=\"--no-deprecation --no-warnings\" nodemon server.js --quiet",
+    "start:prod": "node server.js",
+    "test:sentiment": "node scripts/test-all-sentiments.js",
+    "test:sentiment:quick": "node scripts/test-sentiment-quick.js",
+    "test:sentiment:single": "node scripts/test-single-sentiment.js",
+    "test:sentiment:fallback": "node scripts/test-sentiment-fallback.js",
+    "test:sentiment:keymorph": "node scripts/test-keymorph-sentiment.js",
+    "test:sentiment:keymorph-fallback": "node scripts/test-keymorph-fallback.js",
+    "test:moderation": "node scripts/test-moderation.js",
+    "test:all": "npm run test:moderation && npm run test:sentiment:keymorph"
+  },
+  "nodemonConfig": {
+    "quiet": true,
+    "ignore": [
+      "logs/*",
+      "*.log"
+    ],
+    "env": {
+      "NODE_NO_WARNINGS": "1",
+      "NODE_OPTIONS": "--no-deprecation --no-warnings"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@xenova/transformers": "^2.17.2",
+    "axios": "^1.13.6",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.2.1",
+    "express-session": "^1.18.1",
+    "helmet": "^8.1.0",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.1",
+    "nodemon": "^3.1.9",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "passport-local": "^1.0.0",
+    "sentiment": "^5.0.2",
+    "validator": "^13.12.0",
+    "winston": "^3.19.0"
+  }
+}
